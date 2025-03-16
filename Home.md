@@ -4,7 +4,50 @@ REST API para gestão de agenda de compromissos.
 
 ***
 
-(incluir aqui informações básicas sobre o projeto e sua arquitetura)
+O objetivo da API é realizar a gestão de agenda de compromissos, onde o usuário pode registrar detalhes do compromisso, local, dia e horário de início e fim. Os compromissos registrados podem ser confirmados, indicando que o evento acontecerá; atendido, indicando que o compromisso aconteceu, ou cancelado, para os compromissos que não aconteceram por indisponibilidade.
+
+Para a construção da API, foi usado a linguagem Python 3.11, com o uso da biblioteca FastAPI. A escolha da biblioteca foi em virtude da rapidez no desenvolvimentos de endpoints REST de forma mais simples que o framework Flask e Django, e facilidade de manutenção do código. 
+
+Foi utilizado base SQlite por conta da simplicidade da API. Outros SGBDs podem ser utilizados, tanto SQL quanto NoSQL, dependendo da quantidade de dados que a API irá gerenciar.
+
+Os endpoints ficam no arquivo principal do projeto (_main.py_), onde as requisições são tratadas e os dados são enviados para a camada de persistência, implementado no arquivo _db.py_. A camada de persistência é responsável pela conexão com a base SQlite e execução das consultas.
+
+A definição das entidade de domínio estão no arquivo _model.py_. Lá tem a classe **Agenda** que representa a entidade criada na base de dados, o objeto de valor **AgendaVO** para auxiliar no recebimento de novos dados, e a enumeração **EstadoAgenda**, com a definição dos estados que um compromisso pode ter.
+
+**Modelo de dados**
+```python
+class Agenda:
+    id: int
+    titulo: str
+    descricao: str
+    dataInicio: datetime
+    dataFim: datetime
+    local: str
+    estadoAtualAgenda: str
+```
+
+**Métodos REST implementados:**
+- GET: / - lista todas as agendas cadastradas;
+- POST: / - cadastra uma nova agenda;
+- PUT: /{id} - atualiza uma agenda existente;
+- DELETE: /{id} - exclui uma agenda existente;
+- PATCH: /{id}/{status} - altera o estado de uma agenda existente.
+
+Estados possíveis para uma agenda: RECEBIDO, CONFIRMADO, ATENDIDO, CANCELADO.
+
+**Backlog elaborado para construção da API**:
+- Preparação do ambiente de desenvolvimento (Git, VSCode, Dev container);
+- Instalação das dependências;
+- Criação da estrutura do projeto Python;
+- Criação da base SQlite;
+- Codificação do método de consulta (GET);
+- Codificação do método de cadastro (POST);
+- Codificação do método de atualização (PUT);
+- Codificação do método de exclusão (DELETE);
+- Codificação de método para alterar estado (PATCH);
+- Elaboração de testes unitários;
+- Criação do Dockerfile;
+- Finalização da documentação.
 
 ***
 ## Configuração do ambiente de desenvolvimento
